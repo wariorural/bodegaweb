@@ -5,6 +5,9 @@ import { APENT, KART, SIDE, erBildelenke, hentProgram, iDag, type Rad } from './
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
+// Spillet BodegaBoy (eget repo, bodega-boy.vercel.app) lanseres fredag 11.12.2026: lenken vises fra da.
+const BODEGABOY_FRA = '2026-12-11';
+
 const tekst = (v: string | string[] | undefined) => (typeof v === 'string' ? v : undefined);
 
 function beskrivelse(r: Rad) {
@@ -93,6 +96,7 @@ export default async function Home({ searchParams }: Props) {
         <div className="footer-lease">
           <a href="https://instagram.com/bodega.part.no" target="_blank" rel="noopener noreferrer" className="footer-link">Instagram ↗</a>
           <a href="/compass" className="footer-link">Kompass →</a>
+          {dag >= BODEGABOY_FRA && <a href="https://bodega-boy.vercel.app" target="_blank" rel="noopener noreferrer" className="footer-link">BodegaBoy ↗</a>}
         </div>
       </footer>
     </>
