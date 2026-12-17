@@ -30,9 +30,9 @@ export default function Utleie() {
         <p className="u-intro">{INTRO}</p>
       </header>
 
-      {/* Båndene legger seksjonene side om side på brede skjermer; under 1000px
-          stables de som før. */}
-      <div className="u-band u-band-3">
+      {/* Båndene legger seksjonene i et 12-kolonners grid på brede skjermer; under
+          1000px stables de som før. */}
+      <div className="u-band u-band-fakta">
         <section className="u-seksjon" aria-labelledby="h-pris">
           <h2 className="u-h2" id="h-pris">
             Pris
@@ -50,15 +50,14 @@ export default function Utleie() {
         </section>
         <Fakta />
         <Apningstider />
-      </div>
-
-      <div className="u-band u-band-plan">
-        <Plantegning />
         <Teknisk />
       </div>
 
-      <div className="u-band u-band-2">
-        <Kalender />
+      <div className="u-band u-band-skjema">
+        <div className="u-kolonne">
+          <Kalender />
+          <Plantegning />
+        </div>
         <Forespor />
       </div>
 

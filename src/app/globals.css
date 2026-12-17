@@ -980,33 +980,50 @@ body:has(.u-side) { padding-bottom: 0; }
 }
 
 /* ─── Bånd ─── */
-/* Fra 1000px står seksjonene side om side med overskriften over innholdet, i
-   stedet for i venstreskinnen. Siden ble over 4 600px høy på 1440 med alt stablet. */
+/* Fra 1000px står seksjonene i et 12-kolonners grid med overskriften over
+   innholdet, i stedet for i venstreskinnen. Siden var over 4 600px høy på 1440
+   med alt stablet.
+   Faktaraden: Pris, Det praktiske, Åpningstider og Teknisk — to og to opp til
+   1279px, alle fire på 3 kolonner over. Under: kalender med plantegningen under
+   (6) ved siden av skjemaet (6), så skjemaet starter rett etter faktaraden og A/B
+   i tegningen står ved siden av punktvalget. */
 @media (min-width: 1000px) {
-  .u-band { display: grid; border-bottom: var(--stroke) solid var(--red); }
-  .u-band-3 { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); }
-  .u-band-plan { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-  .u-band-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .u-band > .u-seksjon {
+  .u-band {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    border-bottom: var(--stroke) solid var(--red);
+  }
+  .u-band > * { grid-column: span 6; }
+  .u-band > * + * { border-left: var(--stroke) solid var(--red); }
+
+  .u-band .u-seksjon {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     border-bottom: none;
   }
-  .u-band > .u-seksjon > * { grid-column: 1; }
-  .u-band > .u-seksjon + .u-seksjon { border-left: var(--stroke) solid var(--red); }
+  .u-band .u-seksjon > * { grid-column: 1; }
   .u-band .u-h2 { grid-row: auto; margin-bottom: 24px; }
+  .u-kolonne > .u-seksjon + .u-seksjon { border-top: var(--stroke) solid var(--red); }
 }
-/* Kalenderen blir stående mens man fyller ut skjemaet ved siden av. En måned
-   med mange arrangementer kan bli høyere enn skjermen; da scroller den selv,
-   ellers når man aldri bunnen av den. */
-@media (min-width: 1000px) {
-  .u-band-2 > .u-seksjon:first-child {
-    position: sticky;
-    top: var(--nav-h);
-    align-self: start;
-    max-height: calc(100vh - var(--nav-h));
-    overflow-y: auto;
+/* To og to: ingen strek til venstre i starten av en rad, strek over andre rad. */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .u-band-fakta > :nth-child(odd) { border-left: none; }
+  .u-band-fakta > :nth-child(n + 3) { border-top: var(--stroke) solid var(--red); }
+}
+@media (min-width: 1280px) {
+  .u-band-fakta > * { grid-column: span 3; }
+  /* Tre kolonner er for smalt til 10rem etikett. Åpningstidene deler spalter
+     (subgrid), så klokkeslettene står under hverandre; Det praktiske har for
+     lange verdier og stables. */
+  .u-band-fakta [aria-labelledby='h-tider'] .u-liste {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 24px;
   }
+  .u-band-fakta [aria-labelledby='h-tider'] .u-linje {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+  .u-band-fakta [aria-labelledby='h-fakta'] .u-linje { grid-template-columns: 1fr; gap: 4px; }
 }
 
 @media (max-width: 600px) {
