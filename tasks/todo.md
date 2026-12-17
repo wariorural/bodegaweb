@@ -1,33 +1,30 @@
 # /utleie — utleieside med skjema til mail
 
-## 17.12 — kalender, klokkeslett og tettere desktop (pushet)
+## 17.12 — utleie: kalender, klokkeslett, 12-kolonners grid (live)
 
 - «Ledige datoer»: månedsrutenett et halvt år fram (`utleie/ledig.tsx`). Private
   bookinger vises som «Opptatt» — `hentProgram(…, medPrivat)` bytter tittelen på
-  serveren, så navnet aldri når nettleseren. Trykk på en dag fyller inn datoen.
-  Telefon viser bare klokkeslett i cellene.
-- Skjemaet: «Fra kl.» og «Til kl.» er påkrevd (også i API-et). Mailen har felttittel
-  og svar på hver sin linje, og «Sendt fra skjemaet»-linja er borte.
-- Fra 1000px står seksjonene i bånd: Pris | Det praktiske | Åpningstider,
-  Plantegning | Teknisk, Kalender | Skjema (kalenderen sticky). 4 615 → ~4 060px.
-- Plantegningen uten ramme. A og B i tegningen er knapper (`plan-punkter.tsx`) som
-  krysser av punktet i skjemaet, og omvendt. Posisjonene står i CSS i prosent av
-  viewBox — ny plantegning kommer, og da må tallene måles på nytt. «Lerretet står
-  foran vindfanget» er lagt i teksten, ikke tegnet inn (venter på ny tegning).
-- Kalenderen viser fra–til (Googles slutttid, `Rad.slutt`) og har mindre tekst
-  (`--size-kal`, bare her) i Neue Haas Grotesk Text fra Adobe Fonts-kitet
-  «Bodega utleie» (xtw6goc, domener bodega.part.no + localhost), lastet kun på /utleie.
-  Ny domene (f.eks. ny forhåndsvisning)? Legg det til i kitet, ellers faller den til Helvetica/Arial.
-- Skjemaet: «Organisasjon» lagt til, «Om foredraget» fjernet. Bot-fella heter
-  `kontroll` (ikke «firma», som autoutfylling kunne treffe). Prisen uten ramme.
-- PRIS_NOTE: leien kan bli høyere ved ekstra innsats. Samme rettet i
-  `Bodega/fakta.md` (ikke committet der — fila hadde andre endringer fra før).
+  serveren. Fra–til fra Googles slutttid (`Rad.slutt`), i hele timer rundet opp,
+  men 23:xx blir 23:59 (aldri over midnatt). Trykk på en dag fyller inn datoen.
+- Kalenderen: datoer/måned/ukedager i Neureal, arrangementene i Neue Haas Grotesk
+  Text (Adobe Fonts-kit «Bodega utleie», xtw6goc, 400 + 700, domener bodega.part.no
+  + localhost, lastes bare på /utleie). Ny domene? Legg den til i kitet.
+- Desktop fra 1000px: 12-kolonners grid. Pris | Det praktiske | Åpningstider (4+4+4),
+  så kalender + plantegning (6) | skjema (6). Teknisk-seksjonen er fjernet; utstyret
+  står bare som avkrysning i skjemaet.
+- Plantegningen uten ramme; A og B er knapper (`plan-punkter.tsx`) som krysser av
+  punktet i skjemaet. Posisjonene står i CSS i prosent av viewBox — **ny plantegning
+  kommer**, og da må tallene måles på nytt. Lerretet står i teksten, ikke tegnet inn.
+- Skjemaet: Organisasjon (valgfri), «Fra kl.»/«Til kl.» påkrevd, «Om foredraget»
+  fjernet. Bot-fella heter `kontroll`. Mailen: felttittel og svar på hver sin linje.
+- Telefonnummeret (Simon, sluttet) er fjernet fra bunnteksten. PRIS_NOTE: leien kan
+  bli høyere ved ekstra innsats.
+- `Bodega/fakta.md` er rettet (pris, lerret, Simon), men ikke committet — fila hadde
+  andre ulagrede endringer fra før.
 - Lokalt: `.env.local` har bare den gamle `NEXT_PUBLIC_`-nøkkelen (403), og
-  `GOOGLE_CALENDAR_API_KEY` er «sensitive» i Vercel og kan ikke pulles. Testet med
-  `hentProgram('verst', true)` midlertidig.
-
-Låst med Mario 02.10.26: ekte endepunkt via Resend, to designretninger til
-gjennomsyn, utstyrsliste og bilder kommer fra Mario.
+  `GOOGLE_CALENDAR_API_KEY` er «sensitive» i Vercel. Test kalenderen med
+  `hentProgram('verst', true)` midlertidig i `deler.tsx`.
+- Åpent: ordmerket — vokalen trekkes tilfeldig (O/E/A); Mario likte det, ikke endret.
 
 ## 23.11 — lenket fra forsiden, synlig i søk
 
