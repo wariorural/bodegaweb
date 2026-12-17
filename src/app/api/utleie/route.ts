@@ -14,6 +14,7 @@ const LANGE = new Set(['melding', 'foredrag', 'utstyr']);
 
 const FELT = [
   ['navn', 'Navn'],
+  ['organisasjon', 'Organisasjon'],
   ['epost', 'E-post'],
   ['telefon', 'Telefon'],
   ['dato', 'Ønsket dato'],
@@ -67,7 +68,7 @@ export async function POST(req: Request) {
 
   // Honeypot og tidsvakt svarer 200 med vilje: en bot som får 400 vet at den
   // ble tatt og kan prøve seg fram til hvilket felt som avslørte den.
-  if (hent('firma') || ms < MIN_UTFYLLINGSTID_MS) {
+  if (hent('kontroll') || ms < MIN_UTFYLLINGSTID_MS) {
     return Response.json({ ok: true });
   }
 
@@ -103,7 +104,7 @@ export async function POST(req: Request) {
       from: FRA,
       to: [TIL],
       reply_to: epost,
-      subject: `Utleie – ${navn} · ${hent('dato') ? `${hent('dato')} ` : ''}${tid}`,
+      subject: `Utleie – ${navn}${hent('organisasjon') ? `, ${hent('organisasjon')}` : ''} · ${hent('dato') ? `${hent('dato')} ` : ''}${tid}`,
       text: kropp,
     }),
   });

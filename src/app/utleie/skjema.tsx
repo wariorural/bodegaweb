@@ -67,12 +67,16 @@ export default function Skjema() {
           <input name="navn" maxLength={300} required autoComplete="name" />
         </label>
         <label className="u-felt">
-          <span>E-post</span>
-          <input name="epost" type="email" maxLength={300} required autoComplete="email" />
+          <span>Organisasjon</span>
+          <input name="organisasjon" maxLength={300} autoComplete="organization" />
         </label>
       </div>
 
       <div className="u-rad">
+        <label className="u-felt">
+          <span>E-post</span>
+          <input name="epost" type="email" maxLength={300} required autoComplete="email" />
+        </label>
         <label className="u-felt">
           <span>Telefon</span>
           <input name="telefon" type="tel" maxLength={300} inputMode="tel" autoComplete="tel" />
@@ -140,8 +144,11 @@ export default function Skjema() {
       </label>
 
       <div className="u-honeypot" aria-hidden="true">
-        <label htmlFor="firma">Firma</label>
-        <input id="firma" name="firma" tabIndex={-1} autoComplete="off" />
+        {/* Felle for bots. Navnet må ikke ligne noe nettleseren autoutfyller: het den
+            «firma», kunne Chrome fylle den sammen med Organisasjon, og en ekte
+            forespørsel ble kastet i stillhet. */}
+        <label htmlFor="kontroll">Ikke fyll ut</label>
+        <input id="kontroll" name="kontroll" tabIndex={-1} autoComplete="off" />
       </div>
 
       {feil && (
