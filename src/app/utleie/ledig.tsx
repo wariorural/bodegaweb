@@ -5,6 +5,14 @@ import type { Maned } from '../kalender';
 
 const UKEDAGER = ['Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør', 'Søn'];
 
+// Bare hele timer, som åpningstidene på siden («19–01»). Minutter rundes opp:
+// 23:30 blir 00.
+const time = (t: string) => {
+  const [h, m] = t.split(':').map(Number);
+  return String((h + (m > 0 ? 1 : 0)) % 24).padStart(2, '0');
+};
+const tidsrom = (fra: string, til: string) => (til ? `${time(fra)}–${time(til)}` : time(fra));
+
 // Samme rutenett som forsiden, men uten popup: her er spørsmålet om dagen er
 // ledig. En kommende dag er en knapp som fyller inn datoen i skjemaet.
 export default function Ledig({ maneder, iDag }: { maneder: Maned[]; iDag: string }) {
@@ -43,15 +51,14 @@ export default function Ledig({ maneder, iDag }: { maneder: Maned[]; iDag: strin
               <span className="kal-dato">{i + 1}</span>
               {rader.map(r => (
                 <span key={r.id} className="kal-arr">
-                  {/* <wbr> lar «20:00–23:00» brekke etter starttiden i smale celler. */}
-                  <span className="kal-tid">{r.tid}{r.slutt && <><wbr />–{r.slutt}</>}</span>
+                  <span className="kal-tid">{tidsrom(r.tid, r.slutt)}</span>
                   <span className="kal-tittel">{r.tittel}</span>
                 </span>
               ))}
             </>
           );
           if (dag < iDag) return <div key={dag} className={cls}>{innhold}</div>;
-          const status = rader.length ? `opptatt: ${rader.map(r => `${r.tid}${r.slutt ? `–${r.slutt}` : ''} ${r.tittel}`).join(', ')}` : 'ledig';
+          const status = rader.length ? `opptatt: ${rader.map(r => `${tidsrom(r.tid, r.slutt)} ${r.tittel}`).join(', ')}` : 'ledig';
           return (
             <button
               key={dag}
