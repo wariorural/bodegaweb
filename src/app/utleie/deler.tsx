@@ -8,8 +8,6 @@ import {
   KALENDER_NOTE,
   PLANTEGNING_ALT,
   PLANTEGNING_NOTE,
-  TEKNISK,
-  TEKNISK_NOTE,
 } from './innhold';
 import { KART, hentProgram, iDag, lagManed } from '../kalender';
 import Ledig from './ledig';
@@ -71,22 +69,6 @@ export function Plantegning() {
         <PlanPunkter />
       </div>
       <p className="u-note">{PLANTEGNING_NOTE}</p>
-    </section>
-  );
-}
-
-export function Teknisk() {
-  return (
-    <section className="u-seksjon" aria-labelledby="h-teknisk">
-      <h2 className="u-h2" id="h-teknisk">
-        Teknisk
-      </h2>
-      <ul className="u-tags">
-        {TEKNISK.map((t) => (
-          <li key={t}>{t}</li>
-        ))}
-      </ul>
-      <p className="u-note">{TEKNISK_NOTE}</p>
     </section>
   );
 }

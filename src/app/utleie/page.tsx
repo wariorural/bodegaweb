@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Apningstider, Fakta, Footer, Forespor, Kalender, Nav, Plantegning, Teknisk } from './deler';
+import { Apningstider, Fakta, Footer, Forespor, Kalender, Nav, Plantegning } from './deler';
 import { BILDER, INTRO, PRISER, PRIS_NOTE } from './innhold';
 
 export const metadata: Metadata = {
@@ -50,7 +50,6 @@ export default function Utleie() {
         </section>
         <Fakta />
         <Apningstider />
-        <Teknisk />
       </div>
 
       <div className="u-band u-band-skjema">

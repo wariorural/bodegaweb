@@ -66,8 +66,8 @@ export const KALENDER_NOTE =
   'Står det noe på dagen, er lokalet opptatt hele eller deler av den. Trykk på ' +
   'en dag for å velge den i skjemaet.';
 
-// Denne lista vises i Teknisk-seksjonen OG er avkrysningsboksene i skjemaet.
-// Legger du til en linje her, kan folk be om den med ett klikk.
+// Utstyret er avkrysningsboksene i skjemaet. Legger du til en linje her, kan folk
+// be om den med ett klikk.
 export const TEKNISK = [
   'Projektor og lerret',
   'Stor TV',
@@ -79,7 +79,7 @@ export const TEKNISK = [
 
 export const TEKNISK_NOTE =
   'Lyd og lys er inkludert i leien. Trenger dere noe utover dette, skriv det i ' +
-  'skjemaet – det er oftest løsbart.';
+  'meldingen nederst – det er oftest løsbart.';
 
 // De to stedene i lokalet man naturlig snakker fra. Navnene skal stemme med
 // merkingen på plantegningen.

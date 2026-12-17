@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { PUNKTER, PUNKT_NOTE, TEKNISK } from './innhold';
+import { PUNKTER, PUNKT_NOTE, TEKNISK, TEKNISK_NOTE } from './innhold';
 
 const TYPER = ['Lukket arrangement', 'Åpent arrangement', 'Vet ikke ennå'];
 
@@ -114,6 +114,7 @@ export default function Skjema() {
 
       <fieldset className="u-valg">
         <legend>Utstyr dere ønsker</legend>
+        <p className="u-note">{TEKNISK_NOTE}</p>
         {TEKNISK.map((t) => (
           <label key={t}>
             <input type="checkbox" name="utstyr" value={t} />
