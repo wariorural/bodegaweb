@@ -78,12 +78,23 @@ export default function Skjema() {
           <input name="telefon" type="tel" maxLength={300} inputMode="tel" autoComplete="tel" />
         </label>
         <label className="u-felt">
+          <span>Antall gjester</span>
+          <input name="antall" type="number" min="1" max="67" inputMode="numeric" />
+        </label>
+      </div>
+
+      <div className="u-rad u-rad-tid">
+        <label className="u-felt">
           <span>Ønsket dato</span>
           <input name="dato" type="date" />
         </label>
         <label className="u-felt">
-          <span>Antall gjester</span>
-          <input name="antall" type="number" min="1" max="67" inputMode="numeric" />
+          <span>Fra kl.</span>
+          <input name="fra" type="time" required />
+        </label>
+        <label className="u-felt">
+          <span>Til kl.</span>
+          <input name="til" type="time" required />
         </label>
       </div>
 

@@ -5,11 +5,15 @@ import {
   APNINGSTIDER,
   APNINGSTIDER_NOTE,
   FAKTA,
+  KALENDER_NOTE,
   PLANTEGNING_ALT,
+  PLANTEGNING_NOTE,
   TEKNISK,
   TEKNISK_NOTE,
 } from './innhold';
-import { KART } from '../kalender';
+import { KART, hentProgram, iDag, lagManed } from '../kalender';
+import Ledig from './ledig';
+import PlanPunkter from './plan-punkter';
 import Skjema from './skjema';
 
 export function Nav() {
@@ -62,12 +66,11 @@ export function Plantegning() {
       <h2 className="u-h2" id="h-plan">
         Plantegning
       </h2>
-      <div
-        className="u-plan"
-        role="img"
-        aria-label={PLANTEGNING_ALT}
-        dangerouslySetInnerHTML={{ __html: svg }}
-      />
+      <div className="u-plan">
+        <div role="img" aria-label={PLANTEGNING_ALT} dangerouslySetInnerHTML={{ __html: svg }} />
+        <PlanPunkter />
+      </div>
+      <p className="u-note">{PLANTEGNING_NOTE}</p>
     </section>
   );
 }
@@ -107,6 +110,34 @@ export function Apningstider() {
   );
 }
 
+// Fra inneværende måned og et halvt år fram, også måneder uten noe i — en tom
+// måned er nettopp den som er ledig.
+const MANEDER_FRAM = 6;
+
+export async function Kalender() {
+  const program = await hentProgram(undefined, true);
+  const dag = iDag();
+  const [y, m] = dag.split('-').map(Number);
+  const maneder = Array.from({ length: MANEDER_FRAM }, (_, i) => {
+    const d = new Date(Date.UTC(y, m - 1 + i, 1));
+    const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    return program?.find((p) => p.key === key) ?? lagManed(key);
+  });
+  return (
+    <section className="u-seksjon" aria-labelledby="h-ledig">
+      <h2 className="u-h2" id="h-ledig">
+        Ledige datoer
+      </h2>
+      {program ? (
+        <Ledig maneder={maneder} iDag={dag} />
+      ) : (
+        <p className="u-note u-note-over">Klarte ikke hente kalenderen akkurat nå.</p>
+      )}
+      <p className="u-note">{KALENDER_NOTE}</p>
+    </section>
+  );
+}
+
 export function Forespor() {
   return (
     <section className="u-seksjon" aria-labelledby="h-skjema">
@@ -114,8 +145,8 @@ export function Forespor() {
         Send en forespørsel
       </h2>
       <p className="u-note u-note-over">
-        Fyll ut det du vet. Er dere usikre på dato eller opplegg, skriv det – vi
-        finner ut av det sammen.
+        Fyll ut det dere vet, og omtrent når dere vil starte og slutte. Er dere
+        usikre på dato eller opplegg, skriv det – vi finner ut av det sammen.
       </p>
       <Skjema />
     </section>

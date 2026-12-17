@@ -1,5 +1,25 @@
 # /utleie — utleieside med skjema til mail
 
+## 17.12 — kalender, klokkeslett og tettere desktop (pushet)
+
+- «Ledige datoer»: månedsrutenett et halvt år fram (`utleie/ledig.tsx`). Private
+  bookinger vises som «Opptatt» — `hentProgram(…, medPrivat)` bytter tittelen på
+  serveren, så navnet aldri når nettleseren. Trykk på en dag fyller inn datoen.
+  Telefon viser bare klokkeslett i cellene.
+- Skjemaet: «Fra kl.» og «Til kl.» er påkrevd (også i API-et). Mailen har felttittel
+  og svar på hver sin linje, og «Sendt fra skjemaet»-linja er borte.
+- Fra 1000px står seksjonene i bånd: Pris | Det praktiske | Åpningstider,
+  Plantegning | Teknisk, Kalender | Skjema (kalenderen sticky). 4 615 → ~4 060px.
+- Plantegningen uten ramme. A og B i tegningen er knapper (`plan-punkter.tsx`) som
+  krysser av punktet i skjemaet, og omvendt. Posisjonene står i CSS i prosent av
+  viewBox — ny plantegning kommer, og da må tallene måles på nytt. «Lerretet står
+  foran vindfanget» er lagt i teksten, ikke tegnet inn (venter på ny tegning).
+- PRIS_NOTE: leien kan bli høyere ved ekstra innsats. Samme rettet i
+  `Bodega/fakta.md` (ikke committet der — fila hadde andre endringer fra før).
+- Lokalt: `.env.local` har bare den gamle `NEXT_PUBLIC_`-nøkkelen (403), og
+  `GOOGLE_CALENDAR_API_KEY` er «sensitive» i Vercel og kan ikke pulles. Testet med
+  `hentProgram('verst', true)` midlertidig.
+
 Låst med Mario 02.10.26: ekte endepunkt via Resend, to designretninger til
 gjennomsyn, utstyrsliste og bilder kommer fra Mario.
 

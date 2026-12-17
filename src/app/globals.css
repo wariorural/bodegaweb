@@ -681,7 +681,7 @@ body:has(.u-side) { padding-bottom: 0; }
 .u-priser {
   display: grid;
   /* Taket på 26rem: med ÉN pris strakk 1fr kortet over hele spalten. */
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 26rem));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 26rem));
   gap: var(--pad-x);
 }
 .u-pris {
@@ -709,13 +709,51 @@ body:has(.u-side) { padding-bottom: 0; }
 .u-stripe img + img { border-left: var(--stroke) solid var(--red); }
 
 .u-plan {
-  display: block;
+  position: relative;
   width: 100%;
   max-width: 48rem;
-  border: var(--stroke) solid var(--red);
+  /* Ringene over A og B måles i prosent av tegningens bredde (cqi). */
+  container-type: inline-size;
   /* currentColor — streken i tegningen arver denne. */
   color: var(--red);
 }
+
+/* Knapper oppå A og B i tegningen. Midten av ringene, i prosent av viewBox
+   (63.9 26.7 372.3 345.1): A (124.5, 262.6), B (159.8, 121.9). Flyttes punktene i
+   tegningen, må tallene følge med. Knappen er 44px for fingeren; selve ringen
+   er 3.1cqi, samme størrelse som den tegnede. */
+.u-plan-punkt {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  appearance: none;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 2.2cqi;
+  color: transparent;
+  cursor: pointer;
+}
+.u-plan-punkt:nth-of-type(1) { left: 16.3%; top: 68.4%; }
+.u-plan-punkt:nth-of-type(2) { left: 25.8%; top: 27.6%; }
+.u-plan-punkt::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 3.1cqi;
+  height: 3.1cqi;
+  border-radius: 50%;
+  transition: box-shadow 0.15s, background 0.15s;
+}
+.u-plan-punkt:hover::before { box-shadow: 0 0 0 3px var(--red); }
+.u-plan-punkt:focus-visible { outline: none; }
+.u-plan-punkt:focus-visible::before { box-shadow: 0 0 0 3px var(--red), 0 0 0 6px var(--bg), 0 0 0 8px var(--red); }
+/* Valgt: fylt ring med bokstaven i bakgrunnsfarge oppå den tegnede. */
+.u-plan-punkt[aria-pressed='true']::before { background: var(--red); }
+.u-plan-punkt[aria-pressed='true'] { color: var(--bg); }
+.u-plan-punkt > span { grid-area: 1 / 1; line-height: 1; }
 .u-plan svg { display: block; width: 100%; height: auto; }
 /* Overstyrer det Illustrator skriver inn i fila, så tegningen kan sendes urørt. */
 .u-plan svg text { font-family: inherit; fill: currentColor; }
@@ -761,6 +799,8 @@ body:has(.u-side) { padding-bottom: 0; }
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: 16px;
 }
+/* Klokkeslett er korte felt; med 11rem brøt «Til kl.» alene ned på neste linje. */
+.u-rad-tid { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
 
 .u-felt { display: flex; flex-direction: column; gap: 8px; }
 .u-felt > span { font-size: var(--size-sm); color: var(--red); opacity: 0.8; }
@@ -875,6 +915,90 @@ body:has(.u-side) { padding-bottom: 0; }
   max-width: 44ch;
 }
 
+/* ─── Ledige datoer ─── */
+/* Gjenbruker forsidens rutenett (.kal-*), men uten popup: en kommende dag er en
+   knapp som fyller inn datoen i skjemaet. */
+.u-kal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--size-sm);
+  letter-spacing: 0.05em;
+  color: var(--red);
+}
+.u-kal-nav span { text-transform: capitalize; }
+.u-kal-nav button {
+  appearance: none;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.u-kal-nav button:first-child { text-align: left; }
+.u-kal-nav button:last-child { text-align: right; }
+.u-kal-nav button:disabled { opacity: 0.3; cursor: default; }
+
+.u-kal .kal-grid { padding: 0; color: var(--red); }
+.u-kal .kal-dag { min-height: 4.5rem; gap: 4px; }
+.u-kal button.kal-dag {
+  appearance: none;
+  background: none;
+  font: inherit;
+  color: var(--red);
+  text-align: left;
+  border-top: none;
+  border-left: none;
+  cursor: pointer;
+}
+.u-kal button.kal-dag--idag { background: var(--red); color: var(--bg); }
+.u-kal button.kal-dag:hover { box-shadow: inset 0 0 0 var(--stroke) currentColor; }
+.u-kal button.kal-dag[aria-pressed='true'] { box-shadow: inset 0 0 0 3px currentColor; }
+.u-kal button.kal-dag:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.u-kal .kal-arr { min-height: 0; }
+/* Smale celler: to linjer tittel holder til å kjenne igjen arrangementet. */
+.u-kal .kal-tittel {
+  font-size: var(--size-sm);
+  overflow-wrap: break-word;
+  hyphens: auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Bånd ─── */
+/* Fra 1000px står seksjonene side om side med overskriften over innholdet, i
+   stedet for i venstreskinnen. Siden ble over 4 600px høy på 1440 med alt stablet. */
+@media (min-width: 1000px) {
+  .u-band { display: grid; border-bottom: var(--stroke) solid var(--red); }
+  .u-band-3 { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); }
+  .u-band-plan { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .u-band-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .u-band > .u-seksjon {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    border-bottom: none;
+  }
+  .u-band > .u-seksjon > * { grid-column: 1; }
+  .u-band > .u-seksjon + .u-seksjon { border-left: var(--stroke) solid var(--red); }
+  .u-band .u-h2 { grid-row: auto; margin-bottom: 24px; }
+}
+/* Kalenderen blir stående mens man fyller ut skjemaet ved siden av. En måned
+   med mange arrangementer kan bli høyere enn skjermen; da scroller den selv,
+   ellers når man aldri bunnen av den. */
+@media (min-width: 1000px) {
+  .u-band-2 > .u-seksjon:first-child {
+    position: sticky;
+    top: var(--nav-h);
+    align-self: start;
+    max-height: calc(100vh - var(--nav-h));
+    overflow-y: auto;
+  }
+}
+
 @media (max-width: 600px) {
   .u-hero, .u-seksjon { grid-template-columns: minmax(0, 1fr); }
   .u-hero > *, .u-seksjon > * { grid-column: 1; }
@@ -892,4 +1016,10 @@ body:has(.u-side) { padding-bottom: 0; }
   .u-stripe::-webkit-scrollbar { display: none; }
   .u-stripe img { scroll-snap-align: start; }
   .u-valg label { margin-right: 0; width: 100%; }
+  /* Forsiden skjuler rutenettet på telefon og viser lista. Her er rutenettet
+     selve poenget, så det vises — med bare klokkeslett i cellene. */
+  .u-kal .kal-grid { display: grid; }
+  .u-kal .kal-ukedag { padding: 8px 4px; }
+  .u-kal .kal-dag { min-height: 3.5rem; padding: 4px; }
+  .u-kal .kal-tittel { display: none; }
 }

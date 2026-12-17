@@ -17,6 +17,8 @@ const FELT = [
   ['epost', 'E-post'],
   ['telefon', 'Telefon'],
   ['dato', 'Ønsket dato'],
+  ['fra', 'Fra kl.'],
+  ['til', 'Til kl.'],
   ['antall', 'Antall gjester'],
   ['type', 'Type arrangement'],
   ['utstyr', 'Ønsket utstyr'],
@@ -76,9 +78,10 @@ export async function POST(req: Request) {
   const navn = hent('navn');
   const epost = hent('epost');
   const melding = hent('melding');
+  const tid = hent('fra') && hent('til') ? `${hent('fra')}–${hent('til')}` : '';
 
-  if (!navn || !epost || !melding) {
-    return Response.json({ feil: 'Navn, e-post og melding må fylles ut.' }, { status: 400 });
+  if (!navn || !epost || !tid || !melding) {
+    return Response.json({ feil: 'Navn, e-post, klokkeslett og melding må fylles ut.' }, { status: 400 });
   }
   if (!erEpost(epost)) {
     return Response.json({ feil: 'Sjekk e-postadressen.' }, { status: 400 });
@@ -87,8 +90,8 @@ export async function POST(req: Request) {
   const kropp = FELT
     .map(([key, label]) => [label, hent(key)])
     .filter(([, verdi]) => verdi)
-    .map(([label, verdi]) => `${label}: ${verdi}`)
-    .join('\n');
+    .map(([label, verdi]) => `${label}\n${verdi}`)
+    .join('\n\n');
 
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -100,8 +103,8 @@ export async function POST(req: Request) {
       from: FRA,
       to: [TIL],
       reply_to: epost,
-      subject: `Utleie – ${navn}${hent('dato') ? ` · ${hent('dato')}` : ''}`,
-      text: `${kropp}\n\n—\nSendt fra skjemaet på bodega.part.no/utleie`,
+      subject: `Utleie – ${navn} · ${hent('dato') ? `${hent('dato')} ` : ''}${tid}`,
+      text: kropp,
     }),
   });
 

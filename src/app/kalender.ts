@@ -145,14 +145,23 @@ function linkify(tekst: string) {
     .replace(/(?<!href=")https?:\/\/[^\s<]+/g, (url) => lenke(url, url));
 }
 
-function tilRad(ev: GoogleEvent): Rad | null {
+// medPrivat brukes bare av utleiesiden: der må en privat booking synes, ellers ser
+// dagen ledig ut. Den blir da bare «Opptatt» — tittel og felt forlater aldri serveren.
+function tilRad(ev: GoogleEvent, medPrivat = false): Rad | null {
   const start = ev.start.dateTime;
   if (!start) return null;
   const f = lesFelter(ev.description || '');
   // [Privat] avgjøres først — et privat selskap med [Lukket] skal skjules, ikke
   // vises nedtonet. Det filtreres her, så det aldri sendes til nettleseren.
-  if (f.privat) return null;
+  if (f.privat && !medPrivat) return null;
   const o = oslo(new Date(start));
+  if (f.privat) {
+    return {
+      id: ev.id ?? '', start, dag: `${o.y}-${pad(o.m)}-${pad(o.d)}`, dato: `${o.d}.${o.m}`,
+      ukedag: DAGER[o.ukedag], tid: o.tid, tittel: 'Opptatt', overtittel: '', undertittel: '',
+      lukket: '', info: '', infoHtml: '', bilde: '', cls: 'closed',
+    };
+  }
   return {
     id: ev.id ?? '',
     start,
@@ -190,7 +199,7 @@ async function hentGoogle(): Promise<GoogleEvent[]> {
 }
 
 // null betyr at henting feilet; [] betyr at kalenderen er tom.
-export async function hentProgram(testsett?: string): Promise<Maned[] | null> {
+export async function hentProgram(testsett?: string, medPrivat = false): Promise<Maned[] | null> {
   let items: GoogleEvent[];
   try {
     items = testsett && process.env.NODE_ENV === 'development'
@@ -202,7 +211,7 @@ export async function hentProgram(testsett?: string): Promise<Maned[] | null> {
 
   const map = new Map<string, Maned>();
   for (const ev of items) {
-    const rad = tilRad(ev);
+    const rad = tilRad(ev, medPrivat);
     if (!rad) continue;
     const key = rad.dag.slice(0, 7);
     if (!map.has(key)) map.set(key, lagManed(key));
@@ -223,7 +232,7 @@ export async function hentProgram(testsett?: string): Promise<Maned[] | null> {
   return ut;
 }
 
-function lagManed(key: string): Maned {
+export function lagManed(key: string): Maned {
   const [y, m] = key.split('-').map(Number);
   return { key, navn: MANEDER[m - 1], ar: y, rader: [] };
 }

@@ -35,6 +35,11 @@ export const PRISER = [
   },
 ];
 
+export const PRIS_NOTE =
+  'Prisen gjelder et vanlig arrangement. Krever det ekstra innsats fra oss – lang ' +
+  'rigging, flere i baren eller utstyr vi må skaffe – kan leien bli høyere. Det ' +
+  'avtaler vi med dere på forhånd.';
+
 export const FAKTA = [
   { label: 'Kapasitet', verdi: '67 personer' },
   { label: 'Lukket arrangement', verdi: 'Mandag–onsdag' },
@@ -57,6 +62,10 @@ export const APNINGSTIDER_NOTE =
   'arrangementer. Er det arrangement på en torsdag, åpner vi senere og holder ' +
   'åpent lenger. Under Bergenfest, Nattjazz og Festspillene kan bevillingen forlenges.';
 
+export const KALENDER_NOTE =
+  'Står det noe på dagen, er lokalet opptatt hele eller deler av den. Trykk på ' +
+  'en dag for å velge den i skjemaet.';
+
 // Denne lista vises i Teknisk-seksjonen OG er avkrysningsboksene i skjemaet.
 // Legger du til en linje her, kan folk be om den med ett klikk.
 export const TEKNISK = [
@@ -78,8 +87,8 @@ export const PUNKTER = ['Punkt A – ved projektoren', 'Punkt B – vindushjørn
 
 export const PUNKT_NOTE =
   'Lokalet har to naturlige steder å snakke fra: punkt A ved projektoren og ' +
-  'lerretet, og punkt B i vindushjørnet. Kryss av hvis noen skal holde foredrag ' +
-  'eller innlegg, og skriv gjerne hvem som snakker og hvor lenge.';
+  'lerretet, som står foran vindfanget, og punkt B i vindushjørnet. Kryss av hvis ' +
+  'noen skal holde foredrag eller innlegg, og skriv gjerne hvem som snakker og hvor lenge.';
 
 export const BILDER = [
   { src: '/lokalet-1.jpg', alt: 'Bord ved vinduet mot Kong Oscars gate i dagslys' },
@@ -91,5 +100,9 @@ export const BILDER = [
 // Plantegningen legges som public/plantegning.svg — da dukker seksjonen opp av
 // seg selv. Teksten under er den blinde hører i stedet for å se tegningen.
 export const PLANTEGNING_ALT =
-  'Plantegning av Bodega. Punkt A ligger ved projektoren og lerretet, punkt B i ' +
-  'vindushjørnet.';
+  'Plantegning av Bodega. Punkt A ligger ved projektoren og lerretet, som står ' +
+  'foran vindfanget. Punkt B ligger i vindushjørnet.';
+
+export const PLANTEGNING_NOTE =
+  'Lerretet står foran vindfanget, ved punkt A. Trykk på A eller B for å velge ' +
+  'hvor dere vil snakke fra.';

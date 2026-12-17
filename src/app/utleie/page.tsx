@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { Apningstider, Fakta, Footer, Forespor, Nav, Plantegning, Teknisk } from './deler';
-import { BILDER, INTRO, PRISER } from './innhold';
+import { Apningstider, Fakta, Footer, Forespor, Kalender, Nav, Plantegning, Teknisk } from './deler';
+import { BILDER, INTRO, PRISER, PRIS_NOTE } from './innhold';
 
 export const metadata: Metadata = {
   title: 'Leie Bodega – utleie av lokale i Bergen',
@@ -25,26 +25,38 @@ export default function Utleie() {
         <p className="u-intro">{INTRO}</p>
       </header>
 
-      <section className="u-seksjon" aria-labelledby="h-pris">
-        <h2 className="u-h2" id="h-pris">
-          Pris
-        </h2>
-        <div className="u-priser">
-          {PRISER.map(({ pris, tittel, detalj }) => (
-            <div className="u-pris" key={pris}>
-              <span className="u-pris-tall">{pris}</span>
-              <span className="u-pris-tittel">{tittel}</span>
-              <span className="u-pris-detalj">{detalj}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Båndene legger seksjonene side om side på brede skjermer; under 1000px
+          stables de som før. */}
+      <div className="u-band u-band-3">
+        <section className="u-seksjon" aria-labelledby="h-pris">
+          <h2 className="u-h2" id="h-pris">
+            Pris
+          </h2>
+          <div className="u-priser">
+            {PRISER.map(({ pris, tittel, detalj }) => (
+              <div className="u-pris" key={pris}>
+                <span className="u-pris-tall">{pris}</span>
+                <span className="u-pris-tittel">{tittel}</span>
+                <span className="u-pris-detalj">{detalj}</span>
+              </div>
+            ))}
+          </div>
+          <p className="u-note">{PRIS_NOTE}</p>
+        </section>
+        <Fakta />
+        <Apningstider />
+      </div>
 
-      <Fakta />
-      <Apningstider />
-      <Plantegning />
-      <Teknisk />
-      <Forespor />
+      <div className="u-band u-band-plan">
+        <Plantegning />
+        <Teknisk />
+      </div>
+
+      <div className="u-band u-band-2">
+        <Kalender />
+        <Forespor />
+      </div>
+
       <Footer />
     </div>
   );
