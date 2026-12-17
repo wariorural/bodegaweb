@@ -606,7 +606,9 @@ button.kal-arr:hover .kal-tittel { text-decoration: underline; text-underline-of
 
 /* Footeren på forsiden er fixed fordi kalenderen er én skjermhøy liste. Her er
    siden lang, og en fast footer spiser høyde gjennom hele skjemaet. */
-.u-footer { position: static; }
+/* Høyre kolonne har bare én lenke etter at telefonnummeret ble fjernet; den
+   står på linje med adressen i stedet for midt mellom to linjer. */
+.u-footer { position: static; align-items: first baseline; }
 body:has(.u-side) { padding-bottom: 0; }
 
 .u-tilbake { text-decoration: none; }

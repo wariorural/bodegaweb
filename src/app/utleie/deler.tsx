@@ -173,9 +173,6 @@ export function Footer() {
         >
           Instagram ↗
         </a>
-        <a href="tel:+4799112799" className="footer-link">
-          99 11 27 99
-        </a>
       </div>
     </footer>
   );
