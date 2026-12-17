@@ -25,6 +25,7 @@ interface GoogleEvent {
   summary?: string;
   description?: string;
   start: { dateTime?: string; date?: string };
+  end?: { dateTime?: string };
 }
 
 export interface Rad {
@@ -34,6 +35,7 @@ export interface Rad {
   dato: string;
   ukedag: string;
   tid: string;
+  slutt: string;
   tittel: string;
   overtittel: string;
   undertittel: string;
@@ -155,10 +157,11 @@ function tilRad(ev: GoogleEvent, medPrivat = false): Rad | null {
   // vises nedtonet. Det filtreres her, så det aldri sendes til nettleseren.
   if (f.privat && !medPrivat) return null;
   const o = oslo(new Date(start));
+  const slutt = ev.end?.dateTime ? oslo(new Date(ev.end.dateTime)).tid : '';
   if (f.privat) {
     return {
       id: ev.id ?? '', start, dag: `${o.y}-${pad(o.m)}-${pad(o.d)}`, dato: `${o.d}.${o.m}`,
-      ukedag: DAGER[o.ukedag], tid: o.tid, tittel: 'Opptatt', overtittel: '', undertittel: '',
+      ukedag: DAGER[o.ukedag], tid: o.tid, slutt, tittel: 'Opptatt', overtittel: '', undertittel: '',
       lukket: '', info: '', infoHtml: '', bilde: '', cls: 'closed',
     };
   }
@@ -169,6 +172,7 @@ function tilRad(ev: GoogleEvent, medPrivat = false): Rad | null {
     dato: `${o.d}.${o.m}`,
     ukedag: DAGER[o.ukedag],
     tid: o.tid,
+    slutt,
     // Hardt mellomrom foran tankestreken, så den aldri står alene først på en linje.
     tittel: decodeHTML(ev.summary || 'Arrangement').trim().replace(/ ([–—]) /g, ' $1 '),
     overtittel: f.overtittel,

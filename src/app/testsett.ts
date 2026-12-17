@@ -2,7 +2,7 @@
 // Verdiene er realistiske, ikke tilfeldige — hver rad treffer en bestemt svakhet.
 // Datoene regnes fra inneværende måned, så settet går aldri ut på dato.
 
-type Ev = { id: string; summary: string; description?: string; start: { dateTime?: string; date?: string } };
+type Ev = { id: string; summary: string; description?: string; start: { dateTime?: string; date?: string }; end?: { dateTime?: string } };
 
 const now = new Date();
 const y = now.getFullYear();
@@ -49,7 +49,7 @@ const verst: Ev[] = [
     description: `[Host]=Murt &amp; Marios<br>[Info]=${LANG_INFO}`,
     start: at(day(today + 2), 22),
   },
-  { id: 'v11', summary: 'Julebord Firma AS', description: '[Privat]=ja', start: at(day(today + 4), 19) },
+  { id: 'v11', summary: 'Julebord Firma AS', description: '[Privat]=ja', start: at(day(today + 4), 19), end: at(day(today + 4), 23, 30) },
   { id: 'v12', summary: 'Feriekolonien', description: '[Undertittel]=Releasekonsert', start: at(day(today + 5), 21) },
   { id: 'v13', summary: 'Murt &amp; Marios', start: at(day(today + 6), 20) },
   { id: 'v14', summary: 'Halloween: nattåpent til 03:00', description: '[Lukket]=Utsolgt', start: at(lastDay, 23, 59) },

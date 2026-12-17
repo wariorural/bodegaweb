@@ -43,14 +43,15 @@ export default function Ledig({ maneder, iDag }: { maneder: Maned[]; iDag: strin
               <span className="kal-dato">{i + 1}</span>
               {rader.map(r => (
                 <span key={r.id} className="kal-arr">
-                  <span className="kal-tid">{r.tid}</span>
+                  {/* <wbr> lar «20:00–23:00» brekke etter starttiden i smale celler. */}
+                  <span className="kal-tid">{r.tid}{r.slutt && <><wbr />–{r.slutt}</>}</span>
                   <span className="kal-tittel">{r.tittel}</span>
                 </span>
               ))}
             </>
           );
           if (dag < iDag) return <div key={dag} className={cls}>{innhold}</div>;
-          const status = rader.length ? `opptatt: ${rader.map(r => `${r.tid} ${r.tittel}`).join(', ')}` : 'ledig';
+          const status = rader.length ? `opptatt: ${rader.map(r => `${r.tid}${r.slutt ? `–${r.slutt}` : ''} ${r.tittel}`).join(', ')}` : 'ledig';
           return (
             <button
               key={dag}

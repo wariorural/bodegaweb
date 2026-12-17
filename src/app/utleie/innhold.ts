@@ -88,7 +88,8 @@ export const PUNKTER = ['Punkt A – ved projektoren', 'Punkt B – vindushjørn
 export const PUNKT_NOTE =
   'Lokalet har to naturlige steder å snakke fra: punkt A ved projektoren og ' +
   'lerretet, som står foran vindfanget, og punkt B i vindushjørnet. Kryss av hvis ' +
-  'noen skal holde foredrag eller innlegg, og skriv gjerne hvem som snakker og hvor lenge.';
+  'noen skal holde foredrag eller innlegg, og skriv gjerne hvem som snakker og hvor lenge ' +
+  'i meldingen nederst.';
 
 export const BILDER = [
   { src: '/lokalet-1.jpg', alt: 'Bord ved vinduet mot Kong Oscars gate i dagslys' },

@@ -12,6 +12,11 @@ export const metadata: Metadata = {
 export default function Utleie() {
   return (
     <div className="u-side">
+      {/* Neue Haas til kalenderen, fra Adobe Fonts-kitet «Bodega utleie» (xtw6goc,
+          låst til bodega.part.no og localhost). React løfter lenkene inn i <head>.
+          Bare denne siden laster den. */}
+      <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
+      <link rel="stylesheet" href="https://use.typekit.net/xtw6goc.css" precedence="default" />
       <Nav />
 
       <div className="u-stripe">

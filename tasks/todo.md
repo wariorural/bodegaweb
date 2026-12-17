@@ -14,6 +14,12 @@
   krysser av punktet i skjemaet, og omvendt. Posisjonene står i CSS i prosent av
   viewBox — ny plantegning kommer, og da må tallene måles på nytt. «Lerretet står
   foran vindfanget» er lagt i teksten, ikke tegnet inn (venter på ny tegning).
+- Kalenderen viser fra–til (Googles slutttid, `Rad.slutt`) og har mindre tekst
+  (`--size-kal`, bare her) i Neue Haas Grotesk Text fra Adobe Fonts-kitet
+  «Bodega utleie» (xtw6goc, domener bodega.part.no + localhost), lastet kun på /utleie.
+  Ny domene (f.eks. ny forhåndsvisning)? Legg det til i kitet, ellers faller den til Helvetica/Arial.
+- Skjemaet: «Organisasjon» lagt til, «Om foredraget» fjernet. Bot-fella heter
+  `kontroll` (ikke «firma», som autoutfylling kunne treffe). Prisen uten ramme.
 - PRIS_NOTE: leien kan bli høyere ved ekstra innsats. Samme rettet i
   `Bodega/fakta.md` (ikke committet der — fila hadde andre endringer fra før).
 - Lokalt: `.env.local` har bare den gamle `NEXT_PUBLIC_`-nøkkelen (403), og

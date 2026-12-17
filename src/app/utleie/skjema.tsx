@@ -134,11 +134,6 @@ export default function Skjema() {
       </fieldset>
 
       <label className="u-felt">
-        <span>Om foredraget</span>
-        <textarea name="foredrag" rows={3} maxLength={5000} />
-      </label>
-
-      <label className="u-felt">
         <span>Hva har dere lyst til å gjøre?</span>
         <textarea name="melding" rows={5} maxLength={5000} required />
       </label>

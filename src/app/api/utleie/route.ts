@@ -10,7 +10,7 @@ const MAKS_ALDER_MS = 24 * 60 * 60 * 1000;
 // Langtekst får plass til et ordentlig program; alt annet er korte felt.
 const MAKS_LANG = 5000;
 const MAKS_KORT = 300;
-const LANGE = new Set(['melding', 'foredrag', 'utstyr']);
+const LANGE = new Set(['melding', 'utstyr']);
 
 const FELT = [
   ['navn', 'Navn'],
@@ -24,7 +24,6 @@ const FELT = [
   ['type', 'Type arrangement'],
   ['utstyr', 'Ønsket utstyr'],
   ['punkt', 'Foredrag ved'],
-  ['foredrag', 'Om foredraget'],
   ['melding', 'Melding'],
 ] as const;
 
