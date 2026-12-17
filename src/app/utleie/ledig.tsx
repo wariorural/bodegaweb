@@ -5,11 +5,12 @@ import type { Maned } from '../kalender';
 
 const UKEDAGER = ['Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør', 'Søn'];
 
-// Bare hele timer, som åpningstidene på siden («19–01»). Minutter rundes opp:
-// 23:30 blir 00.
+// Bare hele timer, som åpningstidene på siden («19–01»). Minutter rundes opp,
+// men ikke over midnatt: 23:30 blir 23:59, så tiden blir stående på riktig dag.
 const time = (t: string) => {
   const [h, m] = t.split(':').map(Number);
-  return String((h + (m > 0 ? 1 : 0)) % 24).padStart(2, '0');
+  if (h === 23 && m > 0) return '23:59';
+  return String(h + (m > 0 ? 1 : 0)).padStart(2, '0');
 };
 const tidsrom = (fra: string, til: string) => (til ? `${time(fra)}–${time(til)}` : time(fra));
 
